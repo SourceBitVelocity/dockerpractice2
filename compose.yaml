@@ -1,0 +1,17 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://tokenplan.su/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-astra}
+    volumes:
+      - report_data:/data
+  frontend:
+    build: ./frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - api
+volumes:
+  report_data:
